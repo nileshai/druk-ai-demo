@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Druk-AI | Sovereign Banking Intelligence — Live Demo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --primary: #0F2027;
+    --primary-mid: #1B3A4B;
+    --accent: #048A81;
+    --accent-light: #06D6A0;
+    --accent-glow: rgba(6, 214, 160, 0.15);
+    --warning: #F4845F;
+    --danger: #E63946;
+    --danger-bg: #FFF0F0;
+    --gold: #D4A843;
+    --gold-bg: #FFF8E1;
+    --bg: #F7F8FA;
+    --card: #FFFFFF;
+    --text: #1A1A2E;
+    --text-light: #6B7280;
+    --text-muted: #9CA3AF;
+    --border: #E5E7EB;
+    --code-bg: #1E293B;
+    --nvidia-green: #76B900;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---- HEADER / NAV ---- */
+  .top-bar {
+    background: linear-gradient(135deg, var(--primary) 0%, #0a1a20 100%);
+    color: white;
+    padding: 12px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .top-bar-logo {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+  }
+
+  .top-bar-logo span { color: var(--accent-light); }
+
+  .top-bar-divider {
+    width: 1px;
+    height: 28px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .top-bar-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+  }
+
+  .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .status-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 100px;
+    background: rgba(6, 214, 160, 0.15);
+    color: var(--accent-light);
+    border: 1px solid rgba(6, 214, 160, 0.3);
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .nvidia-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--nvidia-green);
+    background: rgba(118, 185, 0, 0.1);
+    border: 1px solid rgba(118, 185, 0, 0.3);
+    padding: 5px 12px;
+    border-radius: 100px;
+  }
+
+  /* ---- MAIN LAYOUT ---- */
+  .main-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 24px 32px;
+  }
+
+  /* ---- TABS ---- */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    background: var(--card);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    width: fit-content;
+  }
+
+  .tab {
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    background: transparent;
+  }
+
+  .tab:hover { color: var(--text); background: var(--bg); }
+  .tab.active { background: var(--primary); color: white; }
+
+  /* ---- SECTIONS ---- */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ---- HERO SECTION ---- */
+  .hero {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 50%, #0D3B3F 100%);
+    border-radius: 16px;
+    padding: 48px;
+    color: white;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(6,214,160,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+    max-width: 700px;
+    position: relative;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    position: relative;
+  }
+
+  .hero-stat {
+    text-align: center;
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    min-width: 160px;
+  }
+
+  .hero-stat .value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--accent-light);
+  }
+
+  .hero-stat .label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* ---- CARDS ---- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  /* ---- CUSTOMER TABLE ---- */
+  .customer-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 14px;
+  }
+
+  .customer-table th {
+    background: var(--bg);
+    padding: 10px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+    border-bottom: 2px solid var(--border);
+  }
+
+  .customer-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+
+  .customer-table tr {
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .customer-table tbody tr:hover {
+    background: var(--accent-glow);
+  }
+
+  .customer-table tr.selected {
+    background: var(--accent-glow);
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+    border-radius: 4px;
+  }
+
+  .risk-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .risk-critical { background: #FEE2E2; color: #991B1B; }
+  .risk-high { background: #FFEDD5; color: #9A3412; }
+  .risk-medium { background: #FEF9C3; color: #854D0E; }
+  .risk-low { background: #D1FAE5; color: #065F46; }
+
+  .druk-score {
+    font-weight: 800;
+    font-size: 16px;
+  }
+
+  .score-critical { color: var(--danger); }
+  .score-high { color: #F97316; }
+  .score-medium { color: #EAB308; }
+  .score-low { color: var(--accent); }
+
+  /* ---- ANALYSIS PANEL ---- */
+  .analysis-panel {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-top: 24px;
+  }
+
+  .analysis-panel.active { border-color: var(--accent); }
+
+  .analysis-header {
+    background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+    color: white;
+    padding: 20px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .analysis-header h3 {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .btn {
+    padding: 10px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+
+  .btn-primary:hover { background: #037A73; transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-nvidia {
+    background: var(--nvidia-green);
+    color: white;
+  }
+
+  .btn-nvidia:hover { background: #6AA300; transform: translateY(-1px); }
+  .btn-nvidia:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+  }
+
+  .btn-outline:hover { background: var(--accent-glow); }
+
+  .btn-sm {
+    padding: 6px 16px;
+    font-size: 12px;
+  }
+
+  /* ---- SIGNALS GRID ---- */
+  .signals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    padding: 24px;
+  }
+
+  .signal-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 20px;
+  }
+
+  .signal-card-title {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .signal-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 80px;
+  }
+
+  .signal-bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    min-height: 4px;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .signal-bar .bar-label {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .signal-bar .bar-value {
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+
+  .signal-meta {
+    margin-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+  }
+
+  .signal-trend {
+    font-weight: 700;
+  }
+
+  .trend-down { color: var(--danger); }
+  .trend-up { color: var(--accent); }
+  .trend-flat { color: var(--text-muted); }
+
+  /* ---- AI OUTPUT ---- */
+  .ai-output-wrapper {
+    padding: 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .ai-section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ai-reasoning-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #334155;
+    white-space: pre-wrap;
+    max-height: 400px;
+    overflow-y: auto;
+    min-height: 80px;
+  }
+
+  .ai-reasoning-box::-webkit-scrollbar { width: 6px; }
+  .ai-reasoning-box::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+
+  .ai-recommendation-box {
+    background: linear-gradient(135deg, #F0FDF9, #ECFDF5);
+    border: 2px solid var(--accent);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .ai-recommendation-box h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ai-recommendation-box .content {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #1E293B;
+    white-space: pre-wrap;
+  }
+
+  .ai-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ---- LOADING ---- */
+  .loading-spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .typing-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 16px;
+    background: var(--accent);
+    animation: blink 0.8s infinite;
+    vertical-align: middle;
+    margin-left: 2px;
+  }
+
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+  /* ---- IMPACT CALCULATOR ---- */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .slider-group {
+    margin-bottom: 20px;
+  }
+
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .slider-value {
+    color: var(--accent);
+    font-weight: 800;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: #E2E8F0;
+    border-radius: 3px;
+    outline: none;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--accent);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(4,138,129,0.4);
+  }
+
+  .impact-metric {
+    text-align: center;
+    padding: 24px;
+    background: var(--bg);
+    border-radius: 12px;
+    margin-bottom: 12px;
+  }
+
+  .impact-metric .value {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--accent);
+  }
+
+  .impact-metric .label {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: 4px;
+  }
+
+  .impact-metric.highlight {
+    background: linear-gradient(135deg, var(--primary), var(--primary-mid));
+    color: white;
+  }
+
+  .impact-metric.highlight .value { color: var(--accent-light); }
+  .impact-metric.highlight .label { color: rgba(255,255,255,0.7); }
+
+  .roi-bar-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 24px;
+    justify-content: center;
+    height: 200px;
+    padding: 20px;
+  }
+
+  .roi-bar-group {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .roi-bar {
+    width: 80px;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.5s ease;
+    position: relative;
+  }
+
+  .roi-bar-label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+    color: var(--text-light);
+  }
+
+  .roi-bar-value {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  /* ---- PROMPT DISPLAY ---- */
+  .prompt-display {
+    background: var(--code-bg);
+    border-radius: 10px;
+    padding: 20px;
+    margin: 16px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #94A3B8;
+    max-height: 300px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+  }
+
+  .prompt-display .highlight { color: var(--accent-light); }
+  .prompt-display .key { color: #7DD3FC; }
+  .prompt-display .value { color: #FDE68A; }
+
+  /* ---- EMPTY STATE ---- */
+  .empty-state {
+    text-align: center;
+    padding: 60px 40px;
+    color: var(--text-muted);
+  }
+
+  .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-state h3 { color: var(--text-light); margin-bottom: 8px; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    .signals-grid { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: 1fr; }
+    .hero-stats { flex-wrap: wrap; }
+    .main-container { padding: 16px; }
+  }
+
+  /* ---- SCENARIO PILLS ---- */
+  .scenario-pills {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .scenario-pill {
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    transition: all 0.2s;
+  }
+
+  .scenario-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .scenario-pill.active { border-color: var(--accent); background: var(--accent); color: white; }
+
+  /* ---- FOOTER ---- */
+  .footer {
+    text-align: center;
+    padding: 32px;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  .token-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* ---- DATA INSIGHT BOXES ---- */
+  .insight-row {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .insight-box {
+    flex: 1;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .insight-box .label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+  }
+
+  .insight-box .val {
+    font-size: 20px;
+    font-weight: 800;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="top-bar-left">
+    <div class="top-bar-logo">&#x1F409; Druk<span>-AI</span></div>
+    <div class="top-bar-divider"></div>
+    <div class="top-bar-subtitle">Sovereign Cognitive Banking &mdash; Bank of Bhutan</div>
+  </div>
+  <div class="top-bar-right">
+    <div class="nvidia-badge">
+      <svg width="16" height="12" viewBox="0 0 24 18" fill="currentColor"><path d="M8.76 0C4.8 1.47 2.28 5.1 2.04 9.24c-.06.84-.03 1.2-.03 1.2l.9-.66c2.1-1.56 4.14-2.16 5.64-2.28V6.24c-1.14.12-2.7.6-4.32 1.74 0 0 .06-.3.18-.72C5.22 4.68 6.9 2.7 8.76 1.92V0zm.96 1.68v5.94c.66-.06 1.38-.06 2.16.06V1.92c-.72-.12-1.44-.18-2.16-.24zm3.12.42v5.64c.66.18 1.32.42 2.01.78V2.64c-.66-.18-1.32-.36-2.01-.54zm2.97.72v5.22c.54.3 1.08.66 1.59 1.08V3.36c-.51-.18-1.05-.36-1.59-.54zM2.01 10.5S4.5 7.8 8.76 7.5v1.26c-2.88.24-5.49 2.46-5.49 2.46s1.74 3.54 5.49 3.9v1.26C4.2 16.02 2.01 10.5 2.01 10.5zm6.75-1.74v1.02c2.22-.36 4.71.78 4.71.78s-1.44 3.12-4.71 3.66v1.14c4.44-.6 7.23-4.68 7.23-4.68s-2.64-2.82-7.23-1.92z"/></svg>
+      Nemotron 30B
+    </div>
+    <div class="status-chip">
+      <div class="status-dot"></div>
+      Sovereign Mode
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-container">
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('ews')">Early Warning System</button>
+    <button class="tab" onclick="switchTab('reasoning')">AI Reasoning Demo</button>
+    <button class="tab" onclick="switchTab('impact')">Impact Simulator</button>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TAB 1: EARLY WARNING SYSTEM                  -->
+  <!-- ============================================ -->
+  <div id="section-ews" class="section active">
+    <div class="hero">
+      <h1>Early Warning System</h1>
+      <p>Sovereign AI detects behavioral shifts 90 days before default. Click any customer below, then run Druk-AI analysis powered by NVIDIA Nemotron.</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="value">487</div>
+          <div class="label">Active Loans</div>
+        </div>
+        <div class="hero-stat">
+          <div class="value">12</div>
+          <div class="label">New Alerts</div>
+        </div>
+        <div class="hero-stat">
+          <div class="value">Nu. 1.6B</div>
+          <div class="label">Portfolio at Risk</div>
+        </div>
+        <div class="hero-stat">
+          <div class="value">Nu. 960M</div>
+          <div class="label">Potential Savings</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Table -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Flagged Customers &mdash; Sovereign Signal Alerts</div>
+        <div style="font-size:12px;color:var(--text-muted)">Click a row to analyze</div>
+      </div>
+      <table class="customer-table">
+        <thead>
+          <tr>
+            <th>Customer ID</th>
+            <th>Name</th>
+            <th>Dzongkhag</th>
+            <th>Loan Type</th>
+            <th>Outstanding (Nu.)</th>
+            <th>Druk Score</th>
+            <th>Risk Level</th>
+            <th>Days to Default</th>
+          </tr>
+        </thead>
+        <tbody id="customerTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Analysis Panel -->
+    <div class="analysis-panel" id="analysisPanel">
+      <div class="analysis-header">
+        <h3 id="analysisPanelTitle">Select a customer to begin analysis</h3>
+        <div style="display:flex;gap:10px;align-items:center">
+          <button class="btn btn-nvidia btn-sm" id="btnRunAnalysis" onclick="runAnalysis('ews')" disabled>
+            Run Druk-AI Analysis
+          </button>
+        </div>
+      </div>
+
+      <div id="signalsContainer" style="display:none">
+        <!-- Signals grid populated by JS -->
+        <div class="signals-grid" id="signalsGrid"></div>
+      </div>
+
+      <div id="aiOutputContainer" style="display:none">
+        <div class="ai-output-wrapper">
+          <div class="ai-section-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            Chain-of-Thought Reasoning (Nemotron 30B)
+          </div>
+          <div class="ai-reasoning-box" id="reasoningOutput">
+            <span class="typing-cursor" id="reasoningCursor" style="display:none"></span>
+          </div>
+
+          <div class="ai-section-label" style="margin-top:20px">
+            &#x1F409; Druk-AI Recommendation
+          </div>
+          <div class="ai-recommendation-box" id="recommendationBox" style="display:none">
+            <h4>&#x1F409; Action Required</h4>
+            <div class="content" id="recommendationOutput"></div>
+            <div class="ai-meta">
+              <span id="aiMetaInfo">Powered by NVIDIA Nemotron 30B &bull; Sovereign On-Premise</span>
+              <span class="token-counter" id="tokenCounter"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="emptyAnalysis">
+        <div class="empty-state">
+          <div class="icon">&#x1F50D;</div>
+          <h3>Select a Customer</h3>
+          <p>Click any flagged customer from the table above to load their sovereign signals and run AI-powered risk analysis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TAB 2: AI REASONING DEMO                     -->
+  <!-- ============================================ -->
+  <div id="section-reasoning" class="section">
+    <div class="hero" style="background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);">
+      <h1>AI Reasoning Capabilities</h1>
+      <p>Demonstrating how NVIDIA Nemotron 30B reasons through complex banking scenarios with chain-of-thought analysis. Select a scenario to see sovereign AI in action.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Select a Reasoning Scenario</div>
+      </div>
+
+      <div class="scenario-pills" id="scenarioPills">
+        <button class="scenario-pill active" onclick="selectScenario(0)">Multi-Signal Risk Analysis</button>
+        <button class="scenario-pill" onclick="selectScenario(1)">Loan Restructuring Strategy</button>
+        <button class="scenario-pill" onclick="selectScenario(2)">Rural Credit Scoring</button>
+        <button class="scenario-pill" onclick="selectScenario(3)">Portfolio Stress Test</button>
+      </div>
+
+      <div id="scenarioDescription" class="card" style="background:var(--bg);border:1px dashed var(--border);margin-top:12px">
+        <!-- Populated by JS -->
+      </div>
+
+      <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+        <button class="btn btn-nvidia" id="btnRunReasoning" onclick="runAnalysis('reasoning')">
+          Run Reasoning Analysis
+        </button>
+        <button class="btn btn-outline btn-sm" onclick="togglePrompt()">View Prompt Sent</button>
+      </div>
+
+      <div id="promptDisplay" class="prompt-display" style="display:none"></div>
+    </div>
+
+    <div class="analysis-panel" id="reasoningPanel" style="margin-top:24px">
+      <div class="analysis-header">
+        <h3>Nemotron 30B &mdash; Reasoning Output</h3>
+        <div class="nvidia-badge">
+          <svg width="14" height="10" viewBox="0 0 24 18" fill="currentColor"><path d="M8.76 0C4.8 1.47 2.28 5.1 2.04 9.24c-.06.84-.03 1.2-.03 1.2l.9-.66c2.1-1.56 4.14-2.16 5.64-2.28V6.24c-1.14.12-2.7.6-4.32 1.74 0 0 .06-.3.18-.72C5.22 4.68 6.9 2.7 8.76 1.92V0zm.96 1.68v5.94c.66-.06 1.38-.06 2.16.06V1.92c-.72-.12-1.44-.18-2.16-.24zm3.12.42v5.64c.66.18 1.32.42 2.01.78V2.64c-.66-.18-1.32-.36-2.01-.54zm2.97.72v5.22c.54.3 1.08.66 1.59 1.08V3.36c-.51-.18-1.05-.36-1.59-.54zM2.01 10.5S4.5 7.8 8.76 7.5v1.26c-2.88.24-5.49 2.46-5.49 2.46s1.74 3.54 5.49 3.9v1.26C4.2 16.02 2.01 10.5 2.01 10.5zm6.75-1.74v1.02c2.22-.36 4.71.78 4.71.78s-1.44 3.12-4.71 3.66v1.14c4.44-.6 7.23-4.68 7.23-4.68s-2.64-2.82-7.23-1.92z"/></svg>
+          Streaming
+        </div>
+      </div>
+      <div class="ai-output-wrapper">
+        <div class="ai-reasoning-box" id="reasoningOutput2" style="min-height:120px;">
+          <div class="empty-state" id="reasoningEmpty2" style="padding:30px">
+            <div class="icon">&#x1F9E0;</div>
+            <h3>Select a scenario and click "Run Reasoning Analysis"</h3>
+          </div>
+        </div>
+        <div class="ai-meta" id="reasoningMeta2" style="display:none">
+          <span>Powered by NVIDIA Nemotron 30B (nvidia/nemotron-3-nano-30b-a3b)</span>
+          <span class="token-counter" id="tokenCounter2"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- TAB 3: IMPACT SIMULATOR                      -->
+  <!-- ============================================ -->
+  <div id="section-impact" class="section">
+    <div class="hero" style="background: linear-gradient(135deg, #0D3B3F, #1B4B3A, #0F2027);">
+      <h1>Impact Simulator</h1>
+      <p>Calculate the financial impact of deploying Druk-AI across Bank of Bhutan's entire loan portfolio. Adjust the parameters to see real-time ROI projections.</p>
+    </div>
+
+    <div class="impact-grid">
+      <div class="card">
+        <div class="card-title" style="margin-bottom:20px">Parameters</div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Current NPL Book</span>
+            <span class="slider-value" id="nplValue">Nu. 1,600 Million</span>
+          </div>
+          <input type="range" id="nplSlider" min="500" max="3000" value="1600" step="100" oninput="updateImpact()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Early Detection Rate</span>
+            <span class="slider-value" id="detectValue">40%</span>
+          </div>
+          <input type="range" id="detectSlider" min="10" max="80" value="40" step="5" oninput="updateImpact()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Recovery Rate (Early Intervention)</span>
+            <span class="slider-value" id="recoveryValue">60%</span>
+          </div>
+          <input type="range" id="recoverySlider" min="20" max="90" value="60" step="5" oninput="updateImpact()">
+        </div>
+
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Annual AI Infrastructure Cost</span>
+            <span class="slider-value" id="costValue">Nu. 50 Million</span>
+          </div>
+          <input type="range" id="costSlider" min="10" max="200" value="50" step="5" oninput="updateImpact()">
+        </div>
+
+        <div style="margin-top:24px">
+          <button class="btn btn-nvidia" onclick="runAnalysis('impact')">
+            Generate AI Commentary
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="impact-metric highlight">
+          <div class="value" id="savingsDisplay">Nu. 384 Million</div>
+          <div class="label">Estimated Annual Savings</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div class="impact-metric">
+            <div class="value" id="roiDisplay" style="color:var(--accent)">7.7x</div>
+            <div class="label">Return on Investment</div>
+          </div>
+          <div class="impact-metric">
+            <div class="value" id="paybackDisplay" style="color:var(--accent)">1.6 mo</div>
+            <div class="label">Payback Period</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <div class="card-title" style="margin-bottom:16px">Investment vs. Return</div>
+          <div class="roi-bar-chart" id="roiChart">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="ai-recommendation-box" id="impactAiBox" style="display:none;margin-top:16px">
+          <h4>&#x1F409; Druk-AI Investment Analysis</h4>
+          <div class="content" id="impactAiOutput"></div>
+          <div class="ai-meta">
+            <span>NVIDIA Nemotron 30B</span>
+            <span class="token-counter" id="tokenCounter3"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>Project Druk-AI</strong> &mdash; Sovereign Cognitive Banking for Bank of Bhutan<br>
+    Powered by NVIDIA Nemotron 30B &bull; All intelligence generated on sovereign infrastructure &bull; No data leaves Bhutan
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const CUSTOMERS = [
+  {
+    id: "C-10047", name: "Tshering Dorji", dzongkhag: "Thimphu",
+    sector: "Agriculture", loanType: "Agriculture",
+    principal: 1200000, outstanding: 980000, emi: 25800,
+    drukScore: 18, riskLevel: "Critical", daysToDefault: 28,
+    bpc: [2500, 2500, 2200, 1800, 1200, 0],
+    tashi: [500, 450, 300, 100, 0, 0],
+    txn: [45, 42, 30, 18, 8, 5],
+    salary: [35000, 35000, 35000, 0, 0, 0],
+    months: ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"],
+    narrative: "Paddy farmer in Thimphu valley. Monsoon crop failed due to unexpected early frost. Electricity and mobile usage show severe decline. No salary deposit from cooperative in 3 months."
+  },
+  {
+    id: "C-10182", name: "Karma Wangmo", dzongkhag: "Paro",
+    sector: "Retail Trade", loanType: "Business",
+    principal: 800000, outstanding: 545000, emi: 18200,
+    drukScore: 32, riskLevel: "High", daysToDefault: 52,
+    bpc: [3200, 3200, 3000, 2600, 2100, 1800],
+    tashi: [600, 550, 400, 350, 200, 150],
+    txn: [62, 58, 45, 38, 28, 22],
+    salary: [42000, 42000, 42000, 42000, 28000, 0],
+    months: ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"],
+    narrative: "Runs a small handicraft shop near Paro Dzong. Tourist season decline has impacted revenue. Gradually reducing electricity consumption and mobile spending. Last month's business revenue did not cover operating costs."
+  },
+  {
+    id: "C-10294", name: "Dorji Penjor", dzongkhag: "Punakha",
+    sector: "Agriculture", loanType: "Agriculture",
+    principal: 650000, outstanding: 420000, emi: 14500,
+    drukScore: 41, riskLevel: "High", daysToDefault: 68,
+    bpc: [1800, 1800, 1800, 1500, 1200, 1000],
+    tashi: [300, 300, 250, 200, 150, 100],
+    txn: [28, 26, 24, 20, 16, 12],
+    salary: [22000, 22000, 22000, 22000, 15000, 10000],
+    months: ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"],
+    narrative: "Rice farmer in Punakha valley. Irrigation channel damage reduced last harvest yield by 40%. Showing gradual decline across all behavioral signals. Salary from agricultural cooperative reduced significantly."
+  },
+  {
+    id: "C-10371", name: "Sonam Lhamo", dzongkhag: "Bumthang",
+    sector: "Hospitality", loanType: "Business",
+    principal: 2500000, outstanding: 1890000, emi: 52000,
+    drukScore: 55, riskLevel: "Medium", daysToDefault: 88,
+    bpc: [8500, 8500, 8200, 7800, 7200, 6800],
+    tashi: [800, 800, 750, 700, 650, 600],
+    txn: [85, 80, 72, 68, 60, 55],
+    salary: [120000, 120000, 115000, 105000, 95000, 85000],
+    months: ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"],
+    narrative: "Operates a guesthouse in Bumthang. Off-season slowdown is normal, but this year's decline is steeper than historical patterns. Energy and mobile usage declining moderately. Revenue down 30% year-over-year."
+  },
+  {
+    id: "C-10455", name: "Ugyen Tenzin", dzongkhag: "Trashigang",
+    sector: "Transport", loanType: "Vehicle",
+    principal: 1800000, outstanding: 1450000, emi: 38500,
+    drukScore: 27, riskLevel: "Critical", daysToDefault: 35,
+    bpc: [4200, 4000, 3200, 2000, 800, 0],
+    tashi: [700, 650, 400, 150, 0, 0],
+    txn: [55, 50, 35, 20, 8, 3],
+    salary: [48000, 48000, 30000, 0, 0, 0],
+    months: ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"],
+    narrative: "Operates a taxi service in eastern Bhutan. Vehicle suffered major mechanical failure in December. Unable to generate income for 3 months. All behavioral signals show rapid deterioration. Urgent intervention needed."
+  },
+  {
+    id: "C-10512", name: "Pema Choden", dzongkhag: "Samtse",
+    sector: "Agriculture", loanType: "Personal",
+    principal: 350000, outstanding: 280000, emi: 9800,
+    drukScore: 72, riskLevel: "Low", daysToDefault: 180,
+    bpc: [1500, 1500, 1500, 1400, 1450, 1500],
+    tashi: [250, 250, 250, 200, 250, 250],
+    txn: [20, 22, 21, 19, 20, 22],
+    salary: [18000, 18000, 18000, 18000, 18000, 18000],
+    months: ["Oct", "Nov", "Dec", "Jan", "Feb", "Mar"],
+    narrative: "Smallholder farmer in Samtse. Stable behavioral patterns across all signals. Minor dip in December (seasonal) but recovered. Low risk — included for comparison against flagged customers."
+  }
+];
+
+const SCENARIOS = [
+  {
+    title: "Multi-Signal Risk Analysis",
+    description: "Analyze how BPC electricity payments, TashiCell mobile top-ups, and transaction velocity correlate to predict loan default. The AI must reason across multiple data streams to identify the most predictive signal combination.",
+    prompt: (c) => `You are Druk-AI, the sovereign banking intelligence system for Bank of Bhutan. Perform a detailed multi-signal risk analysis with step-by-step reasoning.
+
+CUSTOMER DATA:
+- Customer: ${c.name} (${c.id}) | Dzongkhag: ${c.dzongkhag} | Sector: ${c.sector}
+- Loan: ${c.loanType} | Principal: Nu. ${c.principal.toLocaleString()} | Outstanding: Nu. ${c.outstanding.toLocaleString()} | EMI: Nu. ${c.emi.toLocaleString()}
+- Background: ${c.narrative}
+
+SOVEREIGN SIGNALS (6-month trend, ${c.months.join(' → ')}):
+1. BPC Electricity Payments (Nu.): ${c.bpc.join(' → ')}
+2. TashiCell Mobile Top-ups (Nu.): ${c.tashi.join(' → ')}
+3. Transaction Count: ${c.txn.join(' → ')}
+4. Salary/Income Deposits (Nu.): ${c.salary.join(' → ')}
+
+TASK: Provide a structured analysis with the following sections:
+
+**SIGNAL ANALYSIS**: Analyze each signal independently. Calculate percentage changes and identify inflection points.
+
+**CROSS-SIGNAL CORRELATION**: Identify which signals declined first and how they relate. What does the sequence tell us?
+
+**RISK ASSESSMENT**: Based on your analysis, what is the probability of default within 90 days? Assign a Druk Score (0-100, where 0 = certain default).
+
+**RECOMMENDED INTERVENTION**: What specific action should the loan officer take? Include estimated recovery amount.
+
+**BHUTAN-SPECIFIC CONTEXT**: Factor in any sector-specific or regional considerations relevant to ${c.dzongkhag} and ${c.sector}.
+
+Think step by step and show your reasoning.`
+  },
+  {
+    title: "Loan Restructuring Strategy",
+    description: "Given a customer at high risk of default, the AI reasons through multiple restructuring options — evaluating EMI reduction, tenure extension, moratorium periods, and partial write-offs — to recommend the optimal strategy.",
+    prompt: (c) => `You are Druk-AI, Bank of Bhutan's sovereign AI advisor. A customer is at high risk of default and needs a loan restructuring strategy.
+
+CUSTOMER: ${c.name} (${c.id})
+- Dzongkhag: ${c.dzongkhag} | Sector: ${c.sector}
+- Loan Type: ${c.loanType}
+- Principal: Nu. ${c.principal.toLocaleString()}
+- Outstanding: Nu. ${c.outstanding.toLocaleString()}
+- Monthly EMI: Nu. ${c.emi.toLocaleString()}
+- Current Druk Score: ${c.drukScore}/100 (${c.riskLevel})
+- Background: ${c.narrative}
+
+MONTHLY INCOME TREND: ${c.salary.join(' → ')} (${c.months.join(' → ')})
+
+TASK: Evaluate these restructuring options and recommend the best strategy:
+
+**OPTION A — EMI Reduction**: Reduce EMI by 30-50% by extending tenure. Calculate new EMI and total interest cost.
+
+**OPTION B — Moratorium Period**: Grant 3-6 month payment holiday. Calculate impact on total loan cost and bank's NPV.
+
+**OPTION C — Partial Write-off + Restructure**: Write off 20% of outstanding and restructure remainder. Calculate recovery vs. full default scenario.
+
+**OPTION D — Sector-Specific Support**: Given this is a ${c.sector} customer in ${c.dzongkhag}, are there government programs or seasonal factors to consider?
+
+For each option, calculate:
+1. Expected recovery amount (Nu.)
+2. Cost to the bank vs. full default
+3. Probability the customer can meet new terms
+
+Then recommend the BEST option with your reasoning. Compare against the alternative of doing nothing (letting the loan default and going to court, where typical recovery is 15-25% after 2-3 years).`
+  },
+  {
+    title: "Rural Credit Scoring (Druk Score)",
+    description: "Demonstrate how the AI can create alternative credit scores for unbanked rural populations using non-traditional data — BPC payments, mobile usage, and cooperative membership — where no credit bureau data exists.",
+    prompt: (c) => `You are Druk-AI, building Bhutan's first sovereign credit scoring system. Traditional credit bureau data doesn't exist for most rural Bhutanese. Design an alternative credit assessment using only "Sovereign Signals."
+
+APPLICANT: ${c.name}
+- Location: ${c.dzongkhag} (${c.dzongkhag === 'Thimphu' || c.dzongkhag === 'Paro' ? 'Urban' : 'Rural'})
+- Sector: ${c.sector}
+
+AVAILABLE DATA (no credit bureau, no CIBIL score):
+1. BPC Electricity Payment History (6 months): ${c.bpc.join(', ')} Nu.
+2. TashiCell Mobile Top-up Pattern (6 months): ${c.tashi.join(', ')} Nu.
+3. Bank Transaction Activity (6 months): ${c.txn.join(', ')} transactions
+4. Income/Salary Deposits (6 months): ${c.salary.join(', ')} Nu.
+
+TASK: Build a "Druk Score" credit assessment with detailed reasoning:
+
+**STEP 1 — Signal Reliability Assessment**: How reliable is each signal as a credit indicator? Rank them by predictive power for this customer type.
+
+**STEP 2 — Behavioral Consistency Score**: Analyze the consistency and stability of each signal. Consistent behavior = creditworthy.
+
+**STEP 3 — Income Adequacy Analysis**: Based on observable income vs. typical expenses in ${c.dzongkhag}, estimate disposable income available for loan repayment.
+
+**STEP 4 — Druk Score Calculation**: Assign weights to each signal and calculate a composite score (0-100). Show your math.
+
+**STEP 5 — Lending Recommendation**: Based on the Druk Score, what maximum loan amount would you recommend? At what interest rate and tenure?
+
+**STEP 6 — Financial Inclusion Impact**: How does this approach unlock lending for people who would be rejected by traditional credit scoring?
+
+This is critical for Bhutan's goal of reaching High-Income status by 2034 — financial inclusion for rural populations is a national priority.`
+  },
+  {
+    title: "Portfolio Stress Test",
+    description: "The AI simulates what would happen to BoB's loan portfolio under various economic stress scenarios — monsoon failure, tourism collapse, hydropower revenue decline — and recommends pre-emptive measures.",
+    prompt: (c) => `You are Druk-AI, conducting a sovereign portfolio stress test for Bank of Bhutan. Analyze how different economic shocks would impact the loan portfolio and recommend pre-emptive actions.
+
+CURRENT PORTFOLIO SNAPSHOT:
+- Total Active Loans: 487
+- Total Portfolio Value: Nu. 3.2 Billion
+- Current NPL Rate: 8.2% (Nu. 262 Million)
+- Agriculture Sector: 35% of portfolio
+- Tourism/Hospitality: 20% of portfolio
+- Retail/Business: 25% of portfolio
+- Personal/Vehicle: 20% of portfolio
+- Average Druk Score: 62/100
+
+SAMPLE HIGH-RISK CUSTOMER (representative of current alerts):
+- ${c.name} | ${c.sector} | ${c.dzongkhag}
+- Outstanding: Nu. ${c.outstanding.toLocaleString()}
+- Signal trends showing decline across BPC, TashiCell, and transaction data
+
+TASK: Conduct a comprehensive stress test with reasoning:
+
+**SCENARIO 1 — Monsoon Failure**: If monsoon rains fail next season, model the impact on:
+- Agriculture loans (35% of portfolio)
+- Downstream impact on retail and business loans
+- Expected NPL increase and Nu. value at risk
+
+**SCENARIO 2 — Tourism Collapse**: If international tourism drops 50% (similar to COVID impact), model:
+- Direct impact on hospitality loans
+- Indirect impact on transport, retail
+- Expected NPL increase and Nu. value at risk
+
+**SCENARIO 3 — Combined Shock**: Both scenarios occurring simultaneously (worst case):
+- Total portfolio impact
+- Capital adequacy implications
+- Systemic risk assessment
+
+**PRE-EMPTIVE RECOMMENDATIONS**:
+For each scenario, what should BoB do NOW (before the shock hits) to minimize losses? Include:
+1. Which customer segments to proactively restructure
+2. Provisioning strategy (how much capital to set aside)
+3. Early warning triggers that would activate contingency plans
+4. How Druk-AI's sovereign signals would provide 60-90 days advance warning
+
+**ROI OF EARLY WARNING**: Calculate the difference in losses between "having Druk-AI" vs. "discovering NPLs after default" under each scenario.`
+  }
+];
+
+let selectedCustomerIndex = -1;
+let selectedScenarioIndex = 0;
+let isStreaming = false;
+
+// ============================================================
+// API CONFIG — routes through local proxy to avoid CORS
+// ============================================================
+const API_URL = "/api/chat";
+const MODEL = "nvidia/nemotron-3-nano-30b-a3b";
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  renderCustomerTable();
+  renderScenarioDescription();
+  updateImpact();
+});
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+function switchTab(tabId) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById(`section-${tabId}`).classList.add('active');
+}
+
+// ============================================================
+// CUSTOMER TABLE
+// ============================================================
+function renderCustomerTable() {
+  const tbody = document.getElementById('customerTableBody');
+  tbody.innerHTML = CUSTOMERS.map((c, i) => `
+    <tr onclick="selectCustomer(${i})" id="row-${i}">
+      <td><code>${c.id}</code></td>
+      <td><strong>${c.name}</strong></td>
+      <td>${c.dzongkhag}</td>
+      <td>${c.loanType}</td>
+      <td style="font-weight:600">Nu. ${c.outstanding.toLocaleString()}</td>
+      <td><span class="druk-score score-${c.riskLevel.toLowerCase()}">${c.drukScore}</span>/100</td>
+      <td><span class="risk-badge risk-${c.riskLevel.toLowerCase()}">${c.riskLevel}</span></td>
+      <td style="font-weight:700;${c.daysToDefault <= 35 ? 'color:var(--danger)' : ''}">${c.daysToDefault} days</td>
+    </tr>
+  `).join('');
+}
+
+function selectCustomer(index) {
+  selectedCustomerIndex = index;
+  const c = CUSTOMERS[index];
+
+  // Highlight row
+  document.querySelectorAll('.customer-table tbody tr').forEach(r => r.classList.remove('selected'));
+  document.getElementById(`row-${index}`).classList.add('selected');
+
+  // Update panel
+  document.getElementById('analysisPanelTitle').textContent = `${c.name} — ${c.id} | ${c.dzongkhag} | ${c.loanType} Loan`;
+  document.getElementById('btnRunAnalysis').disabled = false;
+  document.getElementById('emptyAnalysis').style.display = 'none';
+  document.getElementById('signalsContainer').style.display = 'block';
+  document.getElementById('aiOutputContainer').style.display = 'none';
+  document.getElementById('analysisPanel').classList.remove('active');
+
+  // Render signals
+  renderSignals(c);
+}
+
+function renderSignals(c) {
+  const maxBpc = Math.max(...c.bpc);
+  const maxTashi = Math.max(...c.tashi);
+  const maxTxn = Math.max(...c.txn);
+  const maxSalary = Math.max(...c.salary);
+
+  function barColor(val, max, i, total) {
+    const ratio = val / max;
+    if (val === 0) return '#FCA5A5';
+    if (ratio < 0.4) return '#F87171';
+    if (ratio < 0.7) return '#FBBF24';
+    return '#34D399';
+  }
+
+  function trendText(arr) {
+    const first = arr[0]; const last = arr[arr.length - 1];
+    if (first === 0) return { text: 'N/A', class: 'trend-flat' };
+    const pct = ((last - first) / first * 100).toFixed(0);
+    if (pct < -30) return { text: `${pct}% `, class: 'trend-down' };
+    if (pct < 0) return { text: `${pct}%`, class: 'trend-down' };
+    return { text: `+${pct}%`, class: 'trend-up' };
+  }
+
+  function renderBars(values, max, label) {
+    const trend = trendText(values);
+    return `
+      <div class="signal-card">
+        <div class="signal-card-title">
+          ${label}
+        </div>
+        <div class="signal-bars">
+          ${values.map((v, i) => `
+            <div class="signal-bar" style="height:${Math.max((v/max)*100, 3)}%;background:${barColor(v, max, i, values.length)}">
+              <div class="bar-value">${v > 999 ? (v/1000).toFixed(1)+'K' : v}</div>
+              <div class="bar-label">${c.months[i]}</div>
+            </div>
+          `).join('')}
+        </div>
+        <div class="signal-meta">
+          <span>6-month trend</span>
+          <span class="signal-trend ${trend.class}">${trend.text}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById('signalsGrid').innerHTML = `
+    ${renderBars(c.bpc, maxBpc || 1, '&#x26A1; BPC Electricity Payments')}
+    ${renderBars(c.tashi, maxTashi || 1, '&#x1F4F1; TashiCell Mobile Top-ups')}
+    ${renderBars(c.txn, maxTxn || 1, '&#x1F4B3; Transaction Count')}
+    ${renderBars(c.salary, maxSalary || 1, '&#x1F4B0; Salary / Income Deposits')}
+  `;
+}
+
+// ============================================================
+// SCENARIO SELECTION
+// ============================================================
+function selectScenario(index) {
+  selectedScenarioIndex = index;
+  document.querySelectorAll('.scenario-pill').forEach((p, i) => {
+    p.classList.toggle('active', i === index);
+  });
+  renderScenarioDescription();
+}
+
+function renderScenarioDescription() {
+  const s = SCENARIOS[selectedScenarioIndex];
+  document.getElementById('scenarioDescription').innerHTML = `
+    <div class="card-title" style="margin-bottom:8px">${s.title}</div>
+    <p style="color:var(--text-light);font-size:14px">${s.description}</p>
+  `;
+}
+
+function togglePrompt() {
+  const el = document.getElementById('promptDisplay');
+  if (el.style.display === 'none') {
+    const c = CUSTOMERS[selectedCustomerIndex >= 0 ? selectedCustomerIndex : 0];
+    const s = SCENARIOS[selectedScenarioIndex];
+    el.textContent = s.prompt(c);
+    el.style.display = 'block';
+  } else {
+    el.style.display = 'none';
+  }
+}
+
+// ============================================================
+// API CALL + STREAMING
+// Server proxies to NVIDIA Nemotron and sends simplified SSE:
+//   data: {"reasoning_content":"..."} — chain-of-thought
+//   data: {"content":"..."}           — final answer
+//   data: [DONE]
+// ============================================================
+async function runAnalysis(mode) {
+  if (isStreaming) return;
+  isStreaming = true;
+
+  let prompt, reasoningEl, tokenEl, btn;
+  const c = CUSTOMERS[selectedCustomerIndex >= 0 ? selectedCustomerIndex : 0];
+
+  if (mode === 'ews') {
+    const s = SCENARIOS[0];
+    prompt = s.prompt(c);
+    reasoningEl = document.getElementById('reasoningOutput');
+    tokenEl = document.getElementById('tokenCounter');
+    btn = document.getElementById('btnRunAnalysis');
+    document.getElementById('aiOutputContainer').style.display = 'block';
+    document.getElementById('analysisPanel').classList.add('active');
+    document.getElementById('recommendationBox').style.display = 'none';
+  } else if (mode === 'reasoning') {
+    const s = SCENARIOS[selectedScenarioIndex];
+    prompt = s.prompt(c);
+    reasoningEl = document.getElementById('reasoningOutput2');
+    tokenEl = document.getElementById('tokenCounter2');
+    btn = document.getElementById('btnRunReasoning');
+    document.getElementById('reasoningEmpty2').style.display = 'none';
+    document.getElementById('reasoningMeta2').style.display = 'flex';
+  } else if (mode === 'impact') {
+    const npl = parseInt(document.getElementById('nplSlider').value);
+    const detect = parseInt(document.getElementById('detectSlider').value);
+    const recovery = parseInt(document.getElementById('recoverySlider').value);
+    const cost = parseInt(document.getElementById('costSlider').value);
+    const savings = npl * (detect/100) * (recovery/100);
+    const roi = savings / cost;
+
+    prompt = `You are Druk-AI, the sovereign banking intelligence system for Bank of Bhutan. Provide a concise executive investment analysis.
+
+PARAMETERS:
+- Current NPL Book: Nu. ${npl} Million
+- Projected Early Detection Rate: ${detect}%
+- Recovery Rate with Early Intervention: ${recovery}%
+- Annual AI Infrastructure Cost: Nu. ${cost} Million
+- Projected Annual Savings: Nu. ${savings.toFixed(0)} Million
+- ROI: ${roi.toFixed(1)}x
+- Payback Period: ${(12/roi).toFixed(1)} months
+
+CONTEXT: Bank of Bhutan is evaluating deployment of sovereign AI ("Druk-AI") on NVIDIA HGX H100 hardware, powered by Bhutan's clean hydropower. The system uses behavioral signals (BPC electricity payments, TashiCell mobile data, transaction patterns) to detect loan defaults 90 days before they occur.
+
+Provide a brief (5-7 sentences) executive-level investment recommendation that:
+1. Summarizes the financial case
+2. Compares to the cost of inaction (current NPL losses)
+3. Highlights the sovereign advantage (data never leaves Bhutan, energy arbitrage)
+4. Frames this in context of Bhutan's 2034 High-Income goal
+5. Ends with a clear call to action
+
+Be direct and specific with numbers. This is for the CEO of Bank of Bhutan.`;
+
+    reasoningEl = document.getElementById('impactAiOutput');
+    tokenEl = document.getElementById('tokenCounter3');
+    btn = event.target;
+    document.getElementById('impactAiBox').style.display = 'block';
+  }
+
+  // UI state
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loading-spinner"></span> Analyzing...';
+  reasoningEl.textContent = '';
+
+  const startTime = Date.now();
+  let tokenCount = 0;
+  let reasoningText = '';
+  let contentText = '';
+  let phase = 'reasoning';
+
+  try {
+    const response = await fetch(API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        messages: [
+          {
+            role: "system",
+            content: "You are Druk-AI, the sovereign banking intelligence system for Bank of Bhutan. You provide detailed, data-driven analysis with clear reasoning. Always use Bhutanese Ngultrum (Nu.) for currency. Be specific with numbers and calculations. Structure your response clearly with markdown headers."
+          },
+          { role: "user", content: prompt }
+        ],
+        temperature: 0.3,
+        max_tokens: 4096
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.text();
+      throw new Error(`Server returned ${response.status}: ${errorData}`);
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+
+      buffer += decoder.decode(value, { stream: true });
+      const lines = buffer.split('\n');
+      buffer = lines.pop();
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed.startsWith('data: ')) continue;
+        const payload = trimmed.slice(6);
+        if (payload === '[DONE]') continue;
+
+        try {
+          const evt = JSON.parse(payload);
+
+          // Handle errors from server
+          if (evt.error) {
+            reasoningEl.textContent += `\n\nERROR: ${evt.error}`;
+            continue;
+          }
+
+          // Reasoning tokens (chain-of-thought)
+          if (evt.reasoning_content) {
+            tokenCount++;
+            reasoningText += evt.reasoning_content;
+
+            // Show reasoning in the box (for EWS & reasoning tabs)
+            if (mode !== 'impact') {
+              reasoningEl.textContent = reasoningText;
+              reasoningEl.scrollTop = reasoningEl.scrollHeight;
+            }
+          }
+
+          // Content tokens (final answer)
+          if (evt.content !== undefined && evt.content !== null) {
+            if (phase === 'reasoning') {
+              phase = 'content';
+              // Visual separator between thinking and answer
+              if (mode !== 'impact' && reasoningText) {
+                reasoningEl.textContent = reasoningText + '\n\n━━━━━━━━━━ FINAL ANSWER ━━━━━━━━━━\n\n';
+              }
+            }
+            tokenCount++;
+            contentText += evt.content;
+
+            if (mode === 'impact') {
+              // Impact tab: show final answer directly
+              reasoningEl.textContent = contentText;
+            } else {
+              // EWS / Reasoning: append answer after reasoning
+              reasoningEl.textContent = (reasoningText ? reasoningText + '\n\n━━━━━━━━━━ FINAL ANSWER ━━━━━━━━━━\n\n' : '') + contentText;
+            }
+            reasoningEl.scrollTop = reasoningEl.scrollHeight;
+          }
+
+          // Update live counter
+          const elapsed = ((Date.now() - startTime) / 1000).toFixed(1);
+          const label = phase === 'reasoning' ? 'thinking' : 'answering';
+          tokenEl.textContent = `${tokenCount} tokens · ${elapsed}s · ${label}`;
+
+        } catch (e) {
+          // skip malformed
+        }
+      }
+    }
+
+    // Final stats
+    const totalTime = ((Date.now() - startTime) / 1000).toFixed(1);
+    const tps = totalTime > 0 ? (tokenCount / parseFloat(totalTime)).toFixed(0) : 0;
+    tokenEl.textContent = `${tokenCount} tokens · ${totalTime}s · ${tps} tok/s`;
+
+    // EWS: populate recommendation box with the final answer
+    if (mode === 'ews') {
+      document.getElementById('recommendationBox').style.display = 'block';
+      document.getElementById('recommendationOutput').textContent = contentText || reasoningText;
+    }
+
+    // If only reasoning came back (no content), show it regardless
+    if (mode === 'impact' && !contentText && reasoningText) {
+      reasoningEl.textContent = reasoningText;
+    }
+
+  } catch (error) {
+    reasoningEl.textContent = `Error: ${error.message}\n\nMake sure the server is running:\n  /usr/bin/python3 druk-ai-server.py\n\nThen open http://localhost:8899`;
+    console.error('Druk-AI Error:', error);
+  } finally {
+    isStreaming = false;
+    btn.disabled = false;
+    btn.innerHTML = mode === 'ews' ? 'Run Druk-AI Analysis' :
+                    mode === 'reasoning' ? 'Run Reasoning Analysis' :
+                    'Generate AI Commentary';
+  }
+}
+
+// ============================================================
+// IMPACT CALCULATOR
+// ============================================================
+function updateImpact() {
+  const npl = parseInt(document.getElementById('nplSlider').value);
+  const detect = parseInt(document.getElementById('detectSlider').value);
+  const recovery = parseInt(document.getElementById('recoverySlider').value);
+  const cost = parseInt(document.getElementById('costSlider').value);
+
+  const savings = npl * (detect / 100) * (recovery / 100);
+  const roi = savings / cost;
+  const payback = 12 / roi;
+
+  document.getElementById('nplValue').textContent = `Nu. ${npl.toLocaleString()} Million`;
+  document.getElementById('detectValue').textContent = `${detect}%`;
+  document.getElementById('recoveryValue').textContent = `${recovery}%`;
+  document.getElementById('costValue').textContent = `Nu. ${cost} Million`;
+
+  document.getElementById('savingsDisplay').textContent = `Nu. ${savings.toFixed(0)} Million`;
+  document.getElementById('roiDisplay').textContent = `${roi.toFixed(1)}x`;
+  document.getElementById('paybackDisplay').textContent = payback < 1 ? `${(payback * 30).toFixed(0)} days` : `${payback.toFixed(1)} mo`;
+
+  // ROI Bar Chart
+  const maxVal = Math.max(savings, cost);
+  const costHeight = (cost / maxVal) * 160;
+  const savingsHeight = (savings / maxVal) * 160;
+
+  document.getElementById('roiChart').innerHTML = `
+    <div class="roi-bar-group">
+      <div class="roi-bar-value" style="color:var(--primary)">Nu. ${cost}M</div>
+      <div class="roi-bar" style="height:${costHeight}px;background:linear-gradient(180deg,#1B3A4B,#2E4057)"></div>
+      <div class="roi-bar-label">AI Infrastructure</div>
+    </div>
+    <div class="roi-bar-group">
+      <div class="roi-bar-value" style="color:var(--accent)">Nu. ${savings.toFixed(0)}M</div>
+      <div class="roi-bar" style="height:${savingsHeight}px;background:linear-gradient(180deg,#048A81,#06D6A0)"></div>
+      <div class="roi-bar-label">NPL Savings</div>
+    </div>
+    <div class="roi-bar-group">
+      <div class="roi-bar-value" style="color:var(--gold)">Nu. ${(npl * 0.082).toFixed(0)}M</div>
+      <div class="roi-bar" style="height:${((npl * 0.082) / maxVal) * 160}px;background:linear-gradient(180deg,#D4A843,#F0C75E)"></div>
+      <div class="roi-bar-label">Current NPL Loss</div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>

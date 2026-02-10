@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: druk-ai-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --timeout 120 --workers 2
+    envVars:
+      - key: NVIDIA_API_KEY
+        value: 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
+      - key: PYTHON_VERSION
+        value: "3.11.6"
